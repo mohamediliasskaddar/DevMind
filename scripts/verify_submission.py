@@ -163,7 +163,9 @@ def check_folder_demo():
     media = run["media"]
     assert digest(demo / "DevMind-5min.mp4") == media["sha256"]
     assert media["seconds"] == 300 and media["frames"] == 7500
-    assert media["fps"] == 25 and media["audio_streams"] == 0
+    assert media["fps"] == 25 and media["audio_streams"] == 1
+    assert media["audio_codec"] == "aac" and media["audio_language"] == "fra"
+    assert media["audio_sample_rate_hz"] == 24000
     assert (demo / "lecture-fr-5min.pdf").read_bytes().startswith(b"%PDF")
     script = (demo / "lecture-fr-5min.md").read_text(encoding="utf8")
     rows = json.loads((demo / "scenes-5min.json").read_bytes())

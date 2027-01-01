@@ -606,10 +606,14 @@
     "used_in_video": false
   },
   "media": {
-    "sha256": "5aa9038b96cd814c4cafc1a3eda16eb88575e0e05c3640ed7ea1dcb12dfb375e",
+    "sha256": "d14c90bea98d9382cc3215c5908cb5840f9cb6baaa7af47eefbccc4086db0ffc",
     "seconds": 300,
     "frames": 7500,
     "fps": 25,
-    "audio_streams": 0
+    "audio_streams": 1,
+    "audio_codec": "aac",
+    "audio_language": "fra",
+    "audio_sample_rate_hz": 24000,
+    "narration": "French voice synthesized locally with Qwen3-TTS from a team member's recording."
   }
 }

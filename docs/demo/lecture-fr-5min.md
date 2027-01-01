@@ -1,144 +1,144 @@
 # DevMind · Démonstration complète
 
-**05:00 · Texte de voix off**
+**05:00 · Transcription de la démonstration**
 
-Lisez uniquement les paragraphes. Les horaires et les titres servent de repères. Démarrez à la première image. Prenez une respiration à chaque changement de rubrique. Les temps d’inférence sont raccourcis au montage.
+Narration française synthétisée localement avec Qwen3-TTS à partir de la voix d’un membre de l’équipe. Les temps d’inférence sont raccourcis au montage.
 
 ## 00:00 – 00:13 · Connexion
 
-Je me connecte à DevMind. Notre assistant utilise Qwen pour analyser du code en local. Aujourd’hui, nous allons vérifier que la livraison est gratuite à partir de cinquante.
+Bonjour, je me connecte à DevMind. Aujourd’hui, on va vérifier une promesse faite au client. La livraison est-elle vraiment gratuite dès cinquante euros ?
 
 ## 00:13 – 00:20 · Nouveau projet
 
-Depuis le tableau de bord, j’ouvre la création de projet. Je choisis de parcourir mon ordinateur.
+Depuis le tableau de bord, je crée un projet et je parcours mon ordinateur.
 
 ## 00:20 – 00:24 · Explorateur
 
-Le sélecteur Windows s’ouvre dans le répertoire Projets.
+L’explorateur de fichiers s’ouvre.
 
 ## 00:24 – 00:28 · Sélection
 
-Je sélectionne le dossier Livraison Express, puis je valide.
+Je sélectionne le dossier Livraison Express.
 
 ## 00:28 – 00:32 · Autorisation
 
-Chrome me demande de confirmer les quatre fichiers.
+Je confirme l’envoi des quatre fichiers.
 
 ## 00:32 – 00:40 · Import local
 
-Je vérifie les fichiers cochés. DevMind enregistre une copie et laisse les fichiers d’origine intacts.
+Je vérifie ma sélection. DevMind travaille sur une copie. Mes fichiers d’origine restent intacts.
 
 ## 00:40 – 00:49 · Dix tâches
 
-Chaque fiche correspond à un adaptateur. Si je choisis DevOps, ses paramètres apparaissent à droite.
+Je peux choisir parmi dix tâches. Chacune a son propre adaptateur et ses paramètres, ici à droite.
 
 ## 00:49 – 00:57 · Configuration
 
-Pour préparer un plan de tests, je sélectionne le fichier de calcul des tarifs et pytest.
+Pour préparer un plan de tests, je choisis le fichier de calcul des tarifs et Pytest.
 
 ## 00:57 – 01:02 · Exécution seule
 
-Je lance T1 seul. Le montage raccourcit l’attente.
+Je lance cette tâche seule. On accélère l’attente.
 
 ## 01:02 – 01:12 · Scénarios
 
-Le modèle propose trois scénarios. Pour un montant de zéro, il prévoit la gratuité. C’est une erreur. Le tarif prévu est de cinq.
+Le modèle propose trois scénarios. Pour un panier vide, il prévoit la gratuité. Première erreur, il faut compter cinq euros.
 
 ## 01:12 – 01:21 · Historique
 
-Je retourne au projet. L’historique me permet de retrouver cette analyse et ses paramètres, sans solliciter le modèle une deuxième fois.
+Je reviens au projet. L’historique conserve les paramètres et les résultats. Je peux les consulter sans relancer le modèle.
 
 ## 01:21 – 01:31 · Workflow facultatif
 
-Je décide maintenant de lancer les sept agents. Je sélectionne la version affinée de T2 et je garde la demande d’approbation pour l’aperçu.
+Cette fois, je lance les sept agents. Je choisis la version affinée de T2 et je garde la demande d’approbation.
 
 ## 01:31 – 01:42 · Code source
 
-La dernière ligne utilise « strictement supérieur à cinquante ». À cinquante exactement, le client paie donc cinq au lieu de zéro.
+Regardez la dernière ligne. La gratuité s’applique uniquement au-dessus de cinquante euros. À cinquante exactement, le client paie encore cinq euros.
 
 ## 01:42 – 01:46 · Analyse
 
-LangGraph commence par analyser les fichiers du projet.
+Le premier agent analyse les fichiers.
 
 ## 01:46 – 01:50 · Revue
 
-Après la revue, T2 génère les tests.
+Après la revue, le modèle génère les tests.
 
 ## 01:50 – 01:54 · Tests
 
-DevMind lance les tests dans un conteneur isolé.
+Les tests tournent dans un conteneur isolé.
 
 ## 01:54 – 01:58 · Contrôle
 
-Puis viennent le diagnostic, la qualité et la documentation.
+Puis viennent le diagnostic et la documentation.
 
 ## 01:58 – 02:07 · Approbation
 
-DevMind demande mon accord. Je peux refuser. Ici, j’autorise uniquement la compilation d’une copie dans un conteneur temporaire.
+DevMind demande mon accord. Je peux refuser. Ici, j’autorise seulement la compilation d’une copie dans un conteneur temporaire.
 
 ## 02:07 – 02:13 · Aperçu
 
-La compilation réussit. Le contrôle qualité reste en échec et rien n’est publié.
+La compilation réussit, mais le contrôle qualité échoue. Rien n’est publié.
 
 ## 02:13 – 02:22 · Analyse détaillée
 
-L’analyse retrouve les fonctions de calcul et le service web. Elle signale notamment deux fonctions dont la documentation manque.
+L’analyse retrouve le service web et les fonctions de calcul. Elle indique aussi que deux fonctions ne sont pas documentées.
 
 ## 02:22 – 02:31 · Revue de code
 
-La revue affirme que la fonction postage manque de documentation. Nous avons pourtant vu sa description dans le code.
+La revue affirme que la fonction de livraison manque de documentation. Pourtant, sa description figure bien dans le code.
 
 ## 02:31 – 02:41 · Génération
 
-Un des deux tests importés échoue à cinquante. T2 propose six cas supplémentaires, mais il importe un module qui n’existe pas.
+Un des deux tests échoue à cinquante euros. L’agent propose six tests de plus, mais il importe un module qui n’existe pas.
 
 ## 02:41 – 02:52 · Diagnostic
 
-Pytest s’arrête avant d’exécuter la suite élargie. L’agent de débogage repère le problème d’import. Sa suggestion conserve pourtant le chemin absent.
+L’exécution s’arrête avant les nouveaux tests. L’agent de débogage repère l’erreur d’import, mais il propose encore le mauvais chemin.
 
 ## 02:52 – 03:02 · Reprise manuelle
 
-Sur une copie, je corrige l’import et la gestion de l’exception pour les montants négatifs. Les valeurs attendues ne changent pas.
+Sur une copie, je corrige l’import et la gestion des montants négatifs. Je garde les mêmes valeurs attendues.
 
 ## 03:02 – 03:12 · Relance Docker
 
-Je relance les huit tests dans Docker. Deux échouent à cinquante, celui du projet et celui du modèle. Tous deux obtiennent cinq.
+Je relance les huit tests dans Docker. Deux échouent à cinquante euros. Les deux obtiennent cinq euros au lieu de zéro.
 
 ## 03:12 – 03:21 · Correction
 
-Je remplace « supérieur » par « supérieur ou égal ». Les huit tests réussissent sur la copie. Le dossier d’origine reste intact.
+Je remplace « supérieur » par « supérieur ou égal ». Les huit tests passent sur la copie. L’original reste intact.
 
 ## 03:21 – 03:29 · Qualité
 
-DevMind garde le verdict initial. Le succès de mon essai séparé n’autorise aucune publication.
+La plateforme conserve le verdict initial. Mon essai sur la copie ne déclenche aucune publication.
 
 ## 03:29 – 03:38 · Documentation
 
-Le brouillon de documentation annonce la gratuité dès cinquante. Il décrit bien la règle métier, mais pas le défaut observé.
+La documentation annonce la gratuité dès cinquante euros. Elle décrit bien la règle, mais elle ne signale pas le défaut.
 
 ## 03:38 – 03:46 · DevOps
 
-DevOps classe les erreurs du journal et recommande de bloquer la livraison tant que les tests échouent.
+L’agent DevOps classe les erreurs et recommande de bloquer la livraison tant que les tests échouent.
 
 ## 03:46 – 03:55 · Traçabilité
 
-Chaque ligne indique le modèle, l’adaptateur éventuel, les jetons consommés et le temps de réponse.
+On retrouve ici le modèle utilisé, son adaptateur éventuel, le nombre de jetons et le temps de réponse.
 
 ## 03:55 – 04:03 · Export
 
-Je télécharge le rapport Markdown. Son identifiant permet de retrouver l’exécution et la version exacte du projet.
+Je télécharge le rapport. Son identifiant permet de retrouver l’exécution et la version exacte du projet.
 
 ## 04:03 – 04:11 · Supervision
 
-La page de supervision permet de comparer les temps de réponse et de suivre la consommation de jetons.
+La page de supervision compare les temps de réponse et suit la consommation de jetons.
 
 ## 04:11 – 04:20 · Intégration continue
 
-Pour DevMind lui-même, GitHub Actions confirme la compilation de l’interface et la réussite des deux cent vingt-neuf tests.
+Pour DevMind, GitHub Actions confirme que l’interface compile et que les deux cent vingt-neuf tests passent.
 
 ## 04:20 – 04:31 · Entraînement
 
-Sur le petit modèle, nous avons entraîné un adaptateur LoRA sur seize questions. Après quarante-huit mises à jour, le score d’évaluation reste inchangé.
+Nous avons entraîné un adaptateur LoRA sur seize questions. Après quarante-huit mises à jour, le score d’évaluation reste inchangé.
 
 ## 04:31 – 04:41 · Adaptation T2
 
@@ -146,8 +146,8 @@ Sur quatre essais de génération de tests, le modèle de base n’en réussit a
 
 ## 04:41 – 04:51 · Quantification
 
-En quatre bits, le pic de mémoire graphique baisse de trente-sept pour cent. Le score descend de soixante et un à quarante-quatre pour cent.
+En quatre bits, le pic mémoire baisse de trente-sept pour cent. Le score passe de soixante et un à quarante-quatre pour cent.
 
 ## 04:51 – 05:00 · Bilan
 
-Le résultat final est clair. Sur la copie corrigée, la livraison est gratuite dès cinquante. Les huit tests passent.
+Revenons à notre client. Sur la copie corrigée, la livraison est gratuite dès cinquante euros. Les huit tests passent.

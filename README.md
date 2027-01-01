@@ -12,7 +12,9 @@
 
 **Built with Qwen** · LSI 2026 · Experimental report and submission · 31 December 2026
 
-[Watch the silent walkthrough · 5 min](https://raw.githubusercontent.com/mohamediliasskaddar/DevMind/submission/verified/docs/demo/DevMind-5min.mp4) · [Local MP4](docs/demo/DevMind-5min.mp4) · [French voice-over script (PDF)](docs/demo/lecture-fr-5min.pdf) · [Text with timestamps](docs/demo/lecture-fr-5min.md) · [Assignment checklist](docs/acceptance.md) · [All measured tables](evaluation/results/tables.md) · [Run evidence](docs/evidence/)
+**[Démonstration en français · 5 min · MP4 avec narration](https://raw.githubusercontent.com/mohamediliasskaddar/DevMind/main/docs/demo/DevMind-5min.mp4)** · [Fichier sur GitHub](docs/demo/DevMind-5min.mp4) · [Transcription PDF](docs/demo/lecture-fr-5min.pdf) · [Texte horodaté](docs/demo/lecture-fr-5min.md)
+
+[Assignment checklist](docs/acceptance.md) · [All measured tables](evaluation/results/tables.md) · [Run evidence](docs/evidence/)
 
 ## Can a small model help on one laptop?
 
@@ -39,7 +41,7 @@ This submission combines the team's earlier implementation and model handoffs wi
 Use a Linux checkout, including inside WSL2, with Python 3.12 and venv, Node 22.12+ or 24, npm, Git, Docker Engine with Compose v2, Ollama, hadolint and an NVIDIA driver compatible with the chosen Torch build. Allow space for model downloads. Keep services on loopback. Run from the repository root. The active React entry is [frontend/src/main.tsx](frontend/src/main.tsx).
 
 ~~~bash
-git clone --branch submission/verified https://github.com/mohamediliasskaddar/DevMind.git
+git clone https://github.com/mohamediliasskaddar/DevMind.git
 cd DevMind
 bash scripts/setup.sh --gpu --check
 export TORCH_INDEX_URL=https://download.pytorch.org/whl/cu118
@@ -299,13 +301,15 @@ python scripts/live_check.py github
 
 ### Presentation recording
 
-The [five-minute film](docs/demo/DevMind-5min.mp4) follows an authenticated local import from Windows, selection among ten tasks, an independent T1 proposal, a history lookup and an optional seven-agent run. The [French reading script](docs/demo/lecture-fr-5min.pdf) follows [37 timed passages](docs/demo/lecture-fr-5min.md). Browser waits are shortened. The native Chrome dialogs were captured separately for the same four files. The Windows navigation pane was masked. The recording has no audio track.
+The [five-minute film](docs/demo/DevMind-5min.mp4) follows an authenticated local import from Windows, selection among ten tasks, an independent T1 proposal, a history lookup and an optional seven-agent run. We generated the French narration locally with Qwen3-TTS using a team member’s voice recording. The [printable transcript](docs/demo/lecture-fr-5min.pdf) covers [all 37 segments](docs/demo/lecture-fr-5min.md). Browser waits are shortened. The native Chrome dialogs were captured separately for the same four files. The Windows navigation pane was masked.
 
 [Run e1f1faf0](docs/evidence/demo-5min.json) used the application at `2cde44e`. T1 incorrectly suggested free postage at zero. The full workflow found two missing function descriptions. One imported test failed at 50. T2 proposed six additional cases, but its import of `src.parcel_service` stopped pytest collection. The [original report](docs/evidence/demo-5min-export.md) preserves this failure and the blocked quality gate. The review and documentation each reached the token limit. A human approved an isolated compile preview. Nothing was deployed.
 
 For the separate Docker check, we corrected the module import and exception handling in the generated tests on a copy, retaining the cases and assertions. Six tests passed and two failed at the threshold. Changing only `total > 50` to `total >= 50` on that copy yielded eight passing tests. The original snapshot stayed unchanged. An earlier recording attempt with a longer test module had a review request blocked by the input guard. Its outputs are excluded from the film.
 
-### Earlier sample walkthrough
+<details>
+<summary>Archived walkthroughs and recording instructions</summary>
+
 
 The earlier [silent walkthrough](docs/demo/DevMind-silent.mp4) follows a fresh account signing in, creating the local *Livraison Express* project, selecting the fine-tuned T2 adapter and running all seven agents. It shows the original failure, repeated pytest runs, the proposed change, the isolated preview, the model trace, evaluation and the [downloaded report](docs/evidence/silent-export.md). French captions identify the steps. The [35 timed passages](docs/demo/lecture-fr.md) are intended for a later voice recording. The MP4 has no audio stream.
 
@@ -314,6 +318,8 @@ The earlier [silent walkthrough](docs/demo/DevMind-silent.mp4) follows a fresh a
 To record a new take on the test ports above, use Python with the project dependencies for verification and a browser environment with Playwright, Chromium and imageio-ffmpeg for capture and editing. Start from a clean recording directory. Run `python scripts/record_silent.py launch`, `python -m scripts.check_silent`, then `python scripts/record_silent.py inspect` and `python scripts/record_silent.py monitor`. Launch performs a scripted approval of the local compile check. Use a disposable local account only. For a new edit, update [scene timings and captions](docs/demo/silent-scenes.json) to match the new footage and results, copy the CI field of [the evidence](docs/evidence/silent.json) to `.devmind/silent/ci.json` for the same recorded build or supply equivalent verified job data, and run `python scripts/film_silent.py`. The editor checks the export against the API. Local credentials and raw recordings remain outside Git.
 
 The earlier [English walkthrough](docs/demo/DevMind.mp4) has a separate [transcript](docs/demo/script.md). The [film editor](scripts/film.py) uses the original local recordings and [scene timings](docs/demo/scenes.json). Rendering requires Windows PowerShell, Microsoft Zira and updated markers for a new capture. The published MP4 is self-contained.
+
+</details>
 
 ## What happened in the application
 
