@@ -14,6 +14,8 @@
 
 **[Démonstration en français · 5 min · MP4 avec narration](https://raw.githubusercontent.com/mohamediliasskaddar/DevMind/main/docs/demo/DevMind-5min.mp4)** · [Fichier sur GitHub](docs/demo/DevMind-5min.mp4) · [Transcription PDF](docs/demo/lecture-fr-5min.pdf) · [Texte horodaté](docs/demo/lecture-fr-5min.md)
 
+**[SLM architecture & fine-tuning report (Qwen2.5-Coder-3B-Instruct · Multi-LoRA)](docs/slm-finetuning-report.md)**
+
 [Assignment checklist](docs/acceptance.md) · [All measured tables](evaluation/results/tables.md) · [Run evidence](docs/evidence/) · [SLM fine-tuning report](docs/slm-finetuning-report.md)
 
 ## Can a small model help on one laptop?
